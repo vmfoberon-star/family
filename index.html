@@ -561,10 +561,10 @@ function show(html){
     if(!pane){anchor=document.getElementById(h);pane=anchor?anchor.closest('.pane'):panes[0]}
     panes.forEach(p=>p.hidden=p!==pane);
     tabs.forEach(a=>{if(a.getAttribute('href')==='#'+pane.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-    if(anchor&&anchor!==pane)anchor.scrollIntoView();else window.scrollTo(0,0);if(tid&&window.__trShow)window.__trShow(tid)}
+    if(anchor&&anchor!==pane){anchor.scrollIntoView();try{history.replaceState(null,'','#'+pane.id)}catch(_){}}else window.scrollTo(0,0);if(tid&&window.__trShow)window.__trShow(tid)}
   initKids(app);initTree();try{window.__extra&&window.__extra(app)}catch(e){console.error(e)}
   {const tt=document.createElement('button');tt.id='toTop';tt.type='button';tt.innerHTML='<span aria-hidden="true">↑</span> <span>'+({ru:'Наверх',en:'Top',he:'למעלה'}[document.documentElement.lang]||'Наверх')+'</span>';tt.title=t('toTop');tt.setAttribute('aria-label',t('toTop'));tt.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});document.body.append(tt);addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>300),{passive:true})}
-  addEventListener('hashchange',route);route();{let um=false;['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,()=>um=true,{once:true,passive:true}));const top0=()=>{if(!um&&!/^#(y\w+)$/.test(location.hash))window.scrollTo(0,0)};requestAnimationFrame(top0);setTimeout(top0,350);setTimeout(top0,1200)}
+  addEventListener('hashchange',route);if(/^#y\w+$/.test(location.hash))try{history.replaceState(null,'','#chronicle')}catch(_){}route();{let um=false;['wheel','touchstart','keydown','mousedown'].forEach(ev=>addEventListener(ev,()=>um=true,{once:true,passive:true}));const top0=()=>{if(!um&&!/^#(y\w+)$/.test(location.hash))window.scrollTo(0,0)};requestAnimationFrame(top0);setTimeout(top0,350);setTimeout(top0,1200)}
   const pl=document.getElementById('player'),fr=document.getElementById('fr');
   app.addEventListener('click',e=>{const v=e.target.closest('.vid');if(!v)return;fr.src='https://www.youtube-nocookie.com/embed/'+v.dataset.v+'?autoplay=1&rel=0'+(v.dataset.l?'&list='+v.dataset.l:'');pl.classList.add('on')});
   const close=()=>{pl.classList.remove('on');fr.src='about:blank'};
