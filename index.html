@@ -284,6 +284,12 @@ html[lang=ru] [data-l]:not([data-l=ru]),html[lang=en] [data-l]:not([data-l=en]),
 .br li.cl>ul{display:none}
 /* UI_V4 */
 .tlf .gsep{display:inline-block;width:1px;height:22px;background:var(--line);margin:0 6px;vertical-align:middle}
+/* UI_V13 show password */
+.pww{position:relative;flex:1;min-width:0;display:flex}
+.pww input{flex:1;padding-inline:48px!important}
+.sp-row .pweye{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;background:transparent;color:var(--sp-mut);font-weight:400}
+.sp-row .pweye:hover{color:var(--ink);background:color-mix(in srgb,var(--sp-ink) 10%,transparent)}
+.pweye .eyx{display:none}.pweye[aria-pressed=true] .eyx{display:inline}
 /* UI_V12 */
 .vid{position:relative}
 .vid .du{position:absolute;top:8px;inset-inline-end:8px;background:rgba(0,0,0,.72);color:#fff;font:600 12px/1 var(--body);padding:4px 7px;border-radius:5px;pointer-events:none}
@@ -408,7 +414,7 @@ a.dtr:hover{border-color:var(--accent)}
     <p class="sp-q sp-t" style="animation-delay:1.3s" data-t="quote">Мы снимали это для вас — чтобы вы пересмотрели всё взрослыми и показали своим детям.</p>
     <form id="f" class="sp-t" style="animation-delay:1.6s" autocomplete="on">
       <div class="sp-row">
-        <input type="password" id="pw" name="password" autocomplete="current-password" required placeholder="Семейный пароль" aria-label="Семейный пароль" data-tp="pw" data-ta="pw">
+        <span class="pww"><input type="password" id="pw" name="password" autocomplete="current-password" required placeholder="Семейный пароль" aria-label="Семейный пароль" data-tp="pw" data-ta="pw"><button type="button" id="pwEye" class="pweye" aria-pressed="false" aria-label="Показать пароль" title="Показать пароль"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path class="eyx" d="M4 20 20 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></span>
         <button type="submit" id="go" data-t="enter">Войти</button>
       </div>
       <label><input type="checkbox" id="rem" checked> <span data-t="remember">Запомнить на этом устройстве</span></label>
@@ -1139,6 +1145,15 @@ window.__extra=function(app){
   })();
 
 };
+
+/* UI_V13: show / hide the password while typing */
+(function(){const e=document.getElementById('pwEye'),i=document.getElementById('pw');if(!e||!i)return;
+  const W={ru:['Показать пароль','Скрыть пароль'],en:['Show password','Hide password'],he:['הצגת הסיסמה','הסתרת הסיסמה']};
+  const lab=on=>{const l=W[document.documentElement.lang]||W.ru;e.setAttribute('aria-label',l[on?1:0]);e.title=l[on?1:0]};
+  e.addEventListener('click',()=>{const on=i.type==='password';i.type=on?'text':'password';e.setAttribute('aria-pressed',on);lab(on);i.focus()});
+  e.addEventListener('mousedown',ev=>ev.preventDefault());
+  document.getElementById('f').addEventListener('submit',()=>{i.type='password';e.setAttribute('aria-pressed','false');lab(false)},true);
+  new MutationObserver(()=>lab(i.type==='text')).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});lab(false)})();
 </script>
 </body>
 </html>
